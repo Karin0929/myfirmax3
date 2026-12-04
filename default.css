@@ -943,3 +943,125 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:.85rem}
 }
 
  
+
+
+/* =====================================================================
+   RESPONSIVE PATCH (added at the end so it overrides earlier rules)
+   Covers: phones, tablets, laptops, large desktops, landscape phones
+   ===================================================================== */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Images never wider than their container */
+img { max-width: 100%; height: auto; }
+
+/* background-attachment:fixed breaks/zooms on iPhone & Android.
+   A fixed pseudo-element gives the same look and works everywhere. */
+body { background: none; }
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: url(images/abstract-bg.jpg) center / cover no-repeat;
+}
+
+.form-control { color: #333; font-family: inherit; }          /* --bs-body-color was undefined */
+.crmbgprchsbx { cursor: pointer; }
+.drop-shdw { flex: 1 1 240px; max-width: 320px; }             /* video cards share width evenly */
+#backToTop { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- Tablets and below ---------- */
+@media (max-width: 900px) {
+	.semi-wid { width: 100%; }
+	.crmbgprchsbx { padding: 0 60px; }
+	.bgwhite .wrap .flex-unwrp div { margin: 0 10px; }
+	div.flexdiv.semi-wid, .sub-vdtl, .flex-unwrp.disgap :-ms-input-placeholder {
+		text-align: center;
+	}
+	.flex-unwrp.disgap div {
+		align-items: center;
+	}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+	.wrap { width: 92%; }
+	.topmid-bnr { width: min(300px, 92%); }
+	.dvbx-abs { right: -20px; }
+
+	/* Logos row: 4 circles must fit on one line */
+	.logos-circle { gap: 12px; }
+	.logos-circle div img { width: min(100px, 20vw); }
+	.align-itm-cnter h2 { font-size: 1.25rem; }
+	.align-itm-cnter i { font-size: 22px; }
+
+	/* Video cards */
+	.drop-shdw { flex-basis: 100%; max-width: 360px; }
+
+	/* Order form: stack everything, full width, easy to tap */
+	.bgwhite { padding: 28px 0; }
+	.bgwhite .wrap .flex-unwrp > div {
+		width: 100%;
+		max-width: 360px;
+		margin: 0 auto;
+	}
+	.bgwhite .wrap .flex-unwrp .crmbgprchsbx > div { margin: 0; }
+	.crmbgprchsbx { padding: 0 clamp(24px, 9vw, 60px); margin-bottom: 12px; }
+	.crmbgprchsbx span:first-child { font-size: 30px; }
+	.form-check { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+	.form-check-input { width: 1.4rem; height: 1.4rem; flex: none; margin-top: 2px; }
+	.form-check-label { font-size: .95rem; }
+	.bgwhite ul { padding: 0 10px; }
+
+	/* "How to use" section */
+	.grlstps img.flxtwoclmn { width: 100%; max-width: 400px; margin: 0 auto; }
+	.grlstps .flxtwoclmn { flex: 1 1 100%; }
+	.htubx { padding: 14px; }
+	.htubx .flxwrpdv { gap: 8px; }
+	.stpscd { flex: 1 1 90px; }
+	.stpscd img, .htubx .flxwrpdv img {
+		width: 100%;
+		max-width: 130px;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.stpscd div { width: auto; padding: 10px 14px; font-size: .85rem; }
+	/* the little tag was positioned with fixed px offsets; flow it normally on phones */
+	.htubx .flxwrpdv .tgrght {
+		position: static;
+		flex: 1 1 100%;
+		width: auto;
+		height: auto;
+		margin: 14px auto 0;
+		text-align: center;
+		background-size: 100% 100%;
+	}
+
+	/* BUY NOW moves to the bottom-left so it never covers the logo */
+	.buy-now {
+		top: auto;
+		right: auto;
+		left: 10px;
+		bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+		transform: none;
+	}
+	.buy-now:hover { transform: scale(1.05); }
+
+	.toast button { padding: 6px 10px; }
+}
+
+/* ---------- Very small phones (iPhone SE, 320px) ---------- */
+@media (max-width: 360px) {
+	.crmdtls { padding-left: 28px; }
+	.crmdtls span:first-child { font-size: 30px; }
+	.mid-prof h6 { font-size: 24px; }
+}
+
+/* ---------- Landscape phones: the tall logo would eat the screen ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+	.site-header .firmax-img img { height: 50px; }
+	.site-header.scrolled .firmax-img { height: 50px; }
+	.site-header.scrolled .firmax-img img { height: 40px; }
+}
